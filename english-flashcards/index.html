@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ecf5ff">
+<title>英単語フラッシュカード LEVEL 1〜6</title>
+<style>
+:root{color-scheme:light;--ink:#203650;--muted:#667c92;--primary:#1f61bd;--line:#dce6f0;--gold:#eead1e;--soft:#f7fbff;--green:#e8f5e9}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;min-height:100dvh;background:linear-gradient(155deg,#e9f5ff,#f6f9f4 62%,#fff9ec);font-family:system-ui,-apple-system,'Noto Sans JP',sans-serif;color:var(--ink);padding:16px 12px 36px;display:flex;justify-content:center;align-items:flex-start}
+button,input,select{font:inherit}button{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #83b8ff;outline-offset:3px}
+main{width:min(100%,690px);border-radius:25px;background:#fff;padding:clamp(17px,4.5vw,31px);box-shadow:0 15px 50px #1d4b6c1c}
+header h1{font-size:clamp(21px,4.6vw,29px);line-height:1.3;margin:0 0 6px}header p{font-size:13px;color:var(--muted);margin:0 0 18px}
+.group-label{font-size:12px;letter-spacing:.06em;color:#57718d;font-weight:750;margin-bottom:8px}
+.levels{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-bottom:16px}.levels button{border:1px solid var(--line);background:#fff;padding:12px 3px;border-radius:12px;color:var(--ink);font-weight:700;font-size:13px}.levels button.active,.pill.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+.settings{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:13px}.group .pills{display:flex;gap:5px;flex-wrap:wrap}.pill{border:1px solid var(--line);background:#fff;border-radius:11px;color:#39536f;font-weight:650;font-size:13px;padding:10px 9px;flex:1;white-space:nowrap}.pill.gold.active{background:#fff2c6;color:#735100;border-color:#ebc653}.pill:disabled{opacity:.4}
+.progress{display:flex;align-items:center;justify-content:space-between;gap:10px;color:#60758a;font-size:13px;margin:10px 0 9px}.progress strong{font-size:14px;color:#244f7a}
+.card{position:relative;min-height:290px;background:var(--soft);border:2px solid #cfdfef;border-radius:23px;padding:24px 16px 18px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;user-select:none}.card.hidden-word{background:#f8faff;border-style:dashed}.star{position:absolute;top:13px;right:13px;min-height:48px;min-width:49px;border-radius:50%;background:#fff;border:1px solid #dbe5ee;font-size:29px;line-height:1;color:#b4bdc8;display:flex;justify-content:center;align-items:center}.star.active{color:var(--gold);background:#fff9e7;border-color:#f0d79a}.label{font-size:12px;letter-spacing:.13em;font-weight:800;color:#5d83a9;margin-top:12px}.english{font-size:clamp(37px,9vw,67px);font-weight:800;line-height:1.25;margin:17px 0 10px;overflow-wrap:anywhere;max-width:100%}.english.masked{color:#9eb4cb;letter-spacing:.08em}.translation{font-size:clamp(20px,5vw,26px);font-weight:750;color:#246199;margin:15px 0 0}.card-note{margin-top:14px;color:#8294a9;font-size:13px}.revealer{border:1px solid #bcd2ea;color:#21579b;background:#eaf3ff;border-radius:12px;padding:12px 17px;font-weight:750;margin-top:9px}.no-cards{font-size:16px;line-height:1.8;padding:20px;color:#62798e}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.actions button{min-height:54px;border:0;border-radius:13px;font-size:16px;font-weight:750}.audio{grid-column:1/-1;background:var(--primary);color:#fff;font-size:19px!important}.nav-prev{background:#f1f3f6;color:#445b72}.nav-next{background:var(--green);color:#1d6736}.answer{grid-column:1/-1;background:#e7f2ff;color:#225b97}
+.bottom{border-top:1px solid #edf1f5;margin-top:19px;padding-top:16px}.speedrow{display:flex;gap:12px;align-items:center}.speedrow label{font-weight:700;font-size:14px;white-space:nowrap}.speedrow input{flex:1;accent-color:var(--primary);min-width:0}.speedrow output{font-weight:800;color:#1d61b3;min-width:47px;text-align:right}.scale{font-size:12px;color:#8ba0b3;display:flex;justify-content:space-between;margin-left:80px;margin-right:0}
+.utility{display:flex;justify-content:space-between;gap:8px;margin-top:18px;flex-wrap:wrap}.utility button{border:1px solid #d4e1ec;background:#fff;border-radius:11px;padding:10px 12px;color:#3a5875;font-weight:650;font-size:13px}.utility small{font-size:12px;color:#71869b}
+.status{font-size:12px;color:#647b91;min-height:2.5em;line-height:1.6;margin-top:13px}.fallback{padding:12px;border-radius:12px;background:#fff8e8;border:1px solid #f3ddb6;font-size:13px;color:#75613e;margin-top:8px}.fallback a{color:#195cb2;text-decoration:underline;font-weight:700}.fallback button{background:#fff;border:1px solid #e6ca8b;border-radius:9px;padding:9px;margin:6px 3px 0 0;color:#7b5e16}
+summary{font-weight:700;cursor:pointer;color:#3d5c80;font-size:14px;padding:12px 0}.options-help{font-size:12px;color:#687e94;line-height:1.7}.backup{display:flex;gap:8px;flex-wrap:wrap}.backup button,.backup label{font:inherit;font-size:13px;border:1px solid #d3dfed;background:#f8fbff;border-radius:10px;padding:9px 12px;color:#2b5278;cursor:pointer}.backup input{display:none}
+@media(max-width:440px){.settings{grid-template-columns:1fr;gap:12px}.card{min-height:260px}.levels{gap:3px}.levels button{font-size:12px}.actions button{min-height:50px}.card .english{font-size:clamp(36px,10vw,57px)}.scale{margin-left:72px}}
+</style>
+</head>
+<body><main>
+<header><h1>🐝 英単語フラッシュカード</h1><p>写真の LEVEL 1〜6・全229語 ｜ 🇺🇸 アメリカ英語</p></header>
+<div class="group-label">学習レベル</div>
+<nav id="levels" class="levels" aria-label="学習レベル"></nav>
+<div class="settings">
+ <div class="group"><div class="group-label">出題方法</div><div class="pills" id="modes"><button class="pill" data-mode="show">単語を表示</button><button class="pill" data-mode="listen">🙈 綴りを隠す</button></div></div>
+ <div class="group"><div class="group-label">練習する単語</div><div class="pills" id="filters"><button class="pill" data-filter="all">すべて</button><button class="pill gold" data-filter="focus">⭐ 重点</button><button class="pill gold" data-filter="only">⭐ のみ</button></div></div>
+</div>
+<div class="progress"><span id="progress-level">LEVEL 1</span><span id="fav-count">⭐ 0語</span><strong id="progress-index">1 / 229</strong></div>
+<section id="card" class="card" aria-label="英単語カード" role="group">
+ <button id="favorite" class="star" aria-label="お気に入りにする" title="お気に入りに登録">☆</button>
+ <div class="label" id="english-label">ENGLISH</div>
+ <div id="english" class="english">ask</div>
+ <button id="reveal-spelling" class="revealer" hidden>👀 綴りを見る</button>
+ <div id="translation" class="translation" hidden></div>
+ <div id="card-note" class="card-note"></div>
+</section>
+<div class="actions"><button id="speak" class="audio">🔊 発音を聞く（US English）</button><button id="prev" class="nav-prev">← 前へ</button><button id="next" class="nav-next">次へ →</button><button id="reveal-meaning" class="answer">日本語の意味を見る</button></div>
+<div class="bottom">
+ <div class="speedrow"><label for="rate">再生速度</label><input id="rate" type="range" min="0.65" max="1.25" step="0.05" value="1" aria-label="再生速度"><output id="rate-label" for="rate">1.00×</output></div>
+ <div class="scale"><span>ゆっくり</span><span>ふつう</span><span>速め</span></div>
+ <div class="utility"><button id="shuffle">🔀 シャッフル</button><button id="restart">↺ 最初から</button><button id="backup-link">⭐ お気に入りを保存</button></div>
+ <div id="status" class="status" role="status" aria-live="polite">音声の再生にはインターネット接続が必要です。</div>
+ <div id="fallback" class="fallback" hidden><div>このブラウザで発音を再生できない場合は、こちらをお試しください。</div><button id="retry-audio">▶ 別の音源を試す</button><a id="dictionary-link" href="#" target="_blank" rel="noopener noreferrer">Cambridge辞書（米国発音）で聞く</a></div>
+ <details id="backup"><summary>⭐ お気に入りの保存・復元について</summary><p class="options-help">お気に入りは、可能な場合はこのブラウザに自動保存されます。ただし、AndroidでHTMLを「ダウンロードしたファイル」として開く場合、保存が引き継がれないことがあります。別のファイルに切り替える前には「保存」を使ってバックアップしてください。</p><div class="backup"><button id="export">お気に入りを書き出す</button><label for="import">お気に入りを読み込む<input id="import" type="file" accept="application/json,.json"></label></div><p class="options-help" id="save-status"></p></details>
+</div></main>
+<script>
+'use strict';
+const words=[{"level":1,"en":"ask","ja":"たずねる"},{"level":1,"en":"bag","ja":"かばん"},{"level":1,"en":"bat","ja":"コウモリ／バット"},{"level":1,"en":"bed","ja":"ベッド"},{"level":1,"en":"big","ja":"大きい"},{"level":1,"en":"box","ja":"箱"},{"level":1,"en":"bug","ja":"虫"},{"level":1,"en":"bus","ja":"バス"},{"level":1,"en":"cap","ja":"帽子"},{"level":1,"en":"cat","ja":"ネコ"},{"level":1,"en":"cop","ja":"警察官"},{"level":1,"en":"cup","ja":"カップ"},{"level":1,"en":"cut","ja":"切る"},{"level":1,"en":"dad","ja":"お父さん"},{"level":1,"en":"dig","ja":"掘る"},{"level":1,"en":"dog","ja":"イヌ"},{"level":1,"en":"fan","ja":"扇風機／ファン"},{"level":1,"en":"fix","ja":"直す"},{"level":1,"en":"fox","ja":"キツネ"},{"level":1,"en":"fun","ja":"楽しいこと"},{"level":1,"en":"gap","ja":"すき間"},{"level":1,"en":"gas","ja":"ガス／ガソリン"},{"level":1,"en":"ham","ja":"ハム"},{"level":1,"en":"hat","ja":"帽子"},{"level":1,"en":"hen","ja":"めんどり"},{"level":1,"en":"hit","ja":"打つ"},{"level":1,"en":"hop","ja":"ぴょんと跳ぶ"},{"level":1,"en":"hot","ja":"熱い／暑い"},{"level":1,"en":"hug","ja":"抱きしめる"},{"level":1,"en":"ink","ja":"インク"},{"level":1,"en":"jam","ja":"ジャム"},{"level":1,"en":"jet","ja":"ジェット機"},{"level":1,"en":"jog","ja":"ゆっくり走る"},{"level":1,"en":"kid","ja":"子ども"},{"level":1,"en":"kit","ja":"道具セット"},{"level":1,"en":"leg","ja":"脚"},{"level":1,"en":"lip","ja":"唇"},{"level":1,"en":"log","ja":"丸太"},{"level":1,"en":"map","ja":"地図"},{"level":1,"en":"mix","ja":"混ぜる"},{"level":1,"en":"mom","ja":"お母さん"},{"level":1,"en":"mop","ja":"モップ"},{"level":1,"en":"mug","ja":"マグカップ"},{"level":1,"en":"nap","ja":"昼寝"},{"level":1,"en":"net","ja":"網"},{"level":1,"en":"nut","ja":"木の実"},{"level":1,"en":"pen","ja":"ペン"},{"level":1,"en":"pet","ja":"ペット"},{"level":1,"en":"pig","ja":"ブタ"},{"level":1,"en":"pin","ja":"ピン"},{"level":1,"en":"pot","ja":"鍋"},{"level":1,"en":"pup","ja":"子犬"},{"level":1,"en":"rat","ja":"ネズミ"},{"level":1,"en":"red","ja":"赤"},{"level":1,"en":"run","ja":"走る"},{"level":1,"en":"sit","ja":"座る"},{"level":1,"en":"six","ja":"6"},{"level":1,"en":"sun","ja":"太陽"},{"level":1,"en":"ten","ja":"10"},{"level":1,"en":"top","ja":"いちばん上"},{"level":1,"en":"web","ja":"クモの巣"},{"level":1,"en":"wet","ja":"ぬれた"},{"level":1,"en":"win","ja":"勝つ"},{"level":1,"en":"yum","ja":"おいしい！"},{"level":2,"en":"back","ja":"背中／後ろ"},{"level":2,"en":"band","ja":"バンド"},{"level":2,"en":"bank","ja":"銀行"},{"level":2,"en":"camp","ja":"キャンプ"},{"level":2,"en":"clap","ja":"拍手する"},{"level":2,"en":"desk","ja":"机"},{"level":2,"en":"duck","ja":"アヒル"},{"level":2,"en":"dump","ja":"どさっと捨てる"},{"level":2,"en":"fast","ja":"速い"},{"level":2,"en":"hand","ja":"手"},{"level":2,"en":"jump","ja":"跳ぶ"},{"level":2,"en":"junk","ja":"がらくた"},{"level":2,"en":"kick","ja":"ける"},{"level":2,"en":"king","ja":"王様"},{"level":2,"en":"lamp","ja":"ランプ"},{"level":2,"en":"land","ja":"陸地"},{"level":2,"en":"lock","ja":"鍵をかける"},{"level":2,"en":"long","ja":"長い"},{"level":2,"en":"luck","ja":"運"},{"level":2,"en":"pick","ja":"選ぶ／拾う"},{"level":2,"en":"pink","ja":"ピンク色"},{"level":2,"en":"pond","ja":"池"},{"level":2,"en":"pump","ja":"ポンプ"},{"level":2,"en":"quiz","ja":"クイズ"},{"level":2,"en":"ring","ja":"指輪／鳴る"},{"level":2,"en":"rock","ja":"岩"},{"level":2,"en":"sand","ja":"砂"},{"level":2,"en":"scab","ja":"かさぶた"},{"level":2,"en":"scan","ja":"ざっと見る"},{"level":2,"en":"scat","ja":"あっちへ行け！"},{"level":2,"en":"send","ja":"送る"},{"level":2,"en":"sick","ja":"病気の"},{"level":2,"en":"sing","ja":"歌う"},{"level":2,"en":"sink","ja":"沈む／流し台"},{"level":2,"en":"skip","ja":"スキップする"},{"level":2,"en":"smog","ja":"スモッグ"},{"level":2,"en":"snap","ja":"パチンと折る"},{"level":2,"en":"sniff","ja":"鼻をすする"},{"level":2,"en":"snip","ja":"ちょきんと切る"},{"level":2,"en":"sock","ja":"靴下"},{"level":2,"en":"song","ja":"歌"},{"level":2,"en":"spin","ja":"回る"},{"level":2,"en":"spot","ja":"点／場所"},{"level":2,"en":"stop","ja":"止まる"},{"level":2,"en":"swan","ja":"ハクチョウ"},{"level":2,"en":"swim","ja":"泳ぐ"},{"level":2,"en":"test","ja":"テスト"},{"level":2,"en":"wing","ja":"翼"},{"level":2,"en":"wink","ja":"ウインクする"},{"level":2,"en":"yam","ja":"ヤムイモ"},{"level":3,"en":"bath","ja":"お風呂"},{"level":3,"en":"black","ja":"黒"},{"level":3,"en":"block","ja":"積み木／ブロック"},{"level":3,"en":"brass","ja":"真ちゅう"},{"level":3,"en":"brick","ja":"れんが"},{"level":3,"en":"chip","ja":"かけら／チップ"},{"level":3,"en":"class","ja":"授業／クラス"},{"level":3,"en":"clock","ja":"時計"},{"level":3,"en":"crack","ja":"ひび"},{"level":3,"en":"fish","ja":"魚"},{"level":3,"en":"frost","ja":"霜"},{"level":3,"en":"glass","ja":"ガラス／コップ"},{"level":3,"en":"grass","ja":"草"},{"level":3,"en":"hump","ja":"こぶ"},{"level":3,"en":"math","ja":"算数"},{"level":3,"en":"plant","ja":"植物"},{"level":3,"en":"press","ja":"押す"},{"level":3,"en":"print","ja":"印刷する"},{"level":3,"en":"scrub","ja":"ごしごし洗う"},{"level":3,"en":"ship","ja":"船"},{"level":3,"en":"skunk","ja":"スカンク"},{"level":3,"en":"smell","ja":"におい／におう"},{"level":3,"en":"smock","ja":"作業着"},{"level":3,"en":"snack","ja":"おやつ"},{"level":3,"en":"spill","ja":"こぼす"},{"level":3,"en":"splat","ja":"ぺちゃっという音"},{"level":3,"en":"split","ja":"分ける／割る"},{"level":3,"en":"spray","ja":"スプレー"},{"level":3,"en":"stick","ja":"棒"},{"level":3,"en":"swell","ja":"ふくらむ"},{"level":3,"en":"swift","ja":"すばやい"},{"level":3,"en":"that","ja":"あれ／それ"},{"level":3,"en":"this","ja":"これ"},{"level":3,"en":"what","ja":"何"},{"level":4,"en":"bee","ja":"ハチ"},{"level":4,"en":"bike","ja":"自転車"},{"level":4,"en":"bite","ja":"かむ"},{"level":4,"en":"bone","ja":"骨"},{"level":4,"en":"brush","ja":"ブラシ／磨く"},{"level":4,"en":"cake","ja":"ケーキ"},{"level":4,"en":"cape","ja":"マント"},{"level":4,"en":"check","ja":"確認する"},{"level":4,"en":"chick","ja":"ひよこ"},{"level":4,"en":"cube","ja":"立方体"},{"level":4,"en":"cute","ja":"かわいい"},{"level":4,"en":"eat","ja":"食べる"},{"level":4,"en":"graph","ja":"グラフ"},{"level":4,"en":"home","ja":"家"},{"level":4,"en":"hope","ja":"希望／望む"},{"level":4,"en":"June","ja":"6月"},{"level":4,"en":"key","ja":"鍵"},{"level":4,"en":"kite","ja":"たこ（凧）"},{"level":4,"en":"lie","ja":"横になる"},{"level":4,"en":"like","ja":"好き"},{"level":4,"en":"lunch","ja":"昼食"},{"level":4,"en":"make","ja":"作る"},{"level":4,"en":"May","ja":"5月"},{"level":4,"en":"nose","ja":"鼻"},{"level":4,"en":"pay","ja":"支払う"},{"level":4,"en":"photo","ja":"写真"},{"level":4,"en":"pie","ja":"パイ"},{"level":4,"en":"quilt","ja":"キルト／掛け布団"},{"level":4,"en":"rule","ja":"規則"},{"level":4,"en":"say","ja":"言う"},{"level":4,"en":"screen","ja":"画面"},{"level":4,"en":"shell","ja":"貝殻"},{"level":4,"en":"splash","ja":"水しぶき"},{"level":4,"en":"spring","ja":"春"},{"level":4,"en":"street","ja":"通り"},{"level":4,"en":"strong","ja":"強い"},{"level":4,"en":"tape","ja":"テープ"},{"level":4,"en":"thank","ja":"感謝する"},{"level":4,"en":"these","ja":"これら"},{"level":4,"en":"think","ja":"考える"},{"level":4,"en":"those","ja":"あれら"},{"level":4,"en":"tie","ja":"ネクタイ"},{"level":4,"en":"time","ja":"時間"},{"level":4,"en":"tube","ja":"チューブ／管"},{"level":4,"en":"which","ja":"どちらの"},{"level":4,"en":"whisk","ja":"泡立て器"},{"level":5,"en":"east","ja":"東"},{"level":5,"en":"feet","ja":"足（footの複数形）"},{"level":5,"en":"flute","ja":"フルート"},{"level":5,"en":"grape","ja":"ぶどう"},{"level":5,"en":"gray","ja":"灰色"},{"level":5,"en":"leaf","ja":"葉"},{"level":5,"en":"mail","ja":"郵便"},{"level":5,"en":"meat","ja":"肉"},{"level":5,"en":"play","ja":"遊ぶ"},{"level":5,"en":"present","ja":"プレゼント"},{"level":5,"en":"rain","ja":"雨"},{"level":5,"en":"scratch","ja":"ひっかく"},{"level":5,"en":"skate","ja":"スケートをする"},{"level":5,"en":"smile","ja":"笑顔"},{"level":5,"en":"spread","ja":"広げる"},{"level":5,"en":"stone","ja":"石"},{"level":5,"en":"tail","ja":"しっぽ"},{"level":5,"en":"team","ja":"チーム"},{"level":5,"en":"theme","ja":"テーマ"},{"level":5,"en":"tree","ja":"木"},{"level":5,"en":"week","ja":"週"},{"level":6,"en":"chain","ja":"鎖"},{"level":6,"en":"chimney","ja":"煙突"},{"level":6,"en":"dolphin","ja":"イルカ"},{"level":6,"en":"elephant","ja":"ゾウ"},{"level":6,"en":"green","ja":"緑色"},{"level":6,"en":"honey","ja":"はちみつ"},{"level":6,"en":"money","ja":"お金"},{"level":6,"en":"monkey","ja":"サル"},{"level":6,"en":"peach","ja":"桃"},{"level":6,"en":"phone","ja":"電話"},{"level":6,"en":"sleep","ja":"眠る"},{"level":6,"en":"snail","ja":"カタツムリ"},{"level":6,"en":"today","ja":"今日"},{"level":6,"en":"train","ja":"電車"}];
+const $=id=>document.getElementById(id);
+const STORE='english-flashcards-level1to6-favorites-v1';
+const STORE_OPTIONS='english-flashcards-level1to6-options-v1';
+const entries=new Map(words.map(w=>[w.en.toLowerCase(),w]));
+function readJSON(key, fallback){try{const raw=localStorage.getItem(key);return raw?JSON.parse(raw):fallback}catch(_){return fallback}}
+function writeJSON(key,value){try{localStorage.setItem(key,JSON.stringify(value));return true}catch(_){return false}}
+let favorites=new Set((readJSON(STORE,[])||[]).filter(v=>typeof v==='string'&&entries.has(v.toLowerCase())).map(v=>v.toLowerCase()));
+const savedOptions=readJSON(STORE_OPTIONS,{})||{};
+let level='all',filter='all',mode=savedOptions.mode==='listen'?'listen':'show';
+let index=0,sequence=[],showSpelling=mode==='show',showMeaning=false;
+let audio=null,audioToken=0,audioTimer=null,ttsUtterance=null,sourceIndex=0;
+const MIN_FAVS_FOR_FOCUS=1;
+function saveFavs(){const ok=writeJSON(STORE,[...favorites]);$('save-status').textContent=ok?'お気に入りはこのブラウザにも保存しています。':'端末内への自動保存は利用できません。書き出し機能でバックアップしてください。'}
+function saveOptions(){writeJSON(STORE_OPTIONS,{mode})}
+function baseList(){return words.filter(w=>level==='all'||String(w.level)===level)}
+function shuffleArray(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+// Focus practice: favorite entries appear 3 times each. Avoid immediate repeats when possible.
+function buildSequence(shouldShuffle=false){
+ const pool=baseList();let out;
+ if(filter==='only')out=pool.filter(w=>favorites.has(w.en.toLowerCase()));
+ else if(filter==='focus'){
+  out=[...pool];for(const w of pool)if(favorites.has(w.en.toLowerCase()))out.push(w,w);
+  shouldShuffle=true;
+ }else out=[...pool];
+ if(shouldShuffle){shuffleArray(out);for(let i=1;i<out.length;i++){if(out[i].en!==out[i-1].en)continue;let j=i+1;while(j<out.length && out[j].en===out[i-1].en)j++;if(j<out.length)[out[i],out[j]]=[out[j],out[i]];}}
+ return out;
+}
+function current(){return sequence[index]}
+function updateControls(){document.querySelectorAll('[data-level]').forEach(b=>{const active=b.dataset.level===level;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active))});document.querySelectorAll('[data-mode]').forEach(b=>{const active=b.dataset.mode===mode;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active))});document.querySelectorAll('[data-filter]').forEach(b=>{const active=b.dataset.filter===filter;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active))});}
+function render(){
+ updateControls();const w=current();const available=baseList();const favNum=available.filter(x=>favorites.has(x.en.toLowerCase())).length;
+ $('fav-count').textContent='⭐ '+favNum+' / '+available.length+'語';$('progress-index').textContent=sequence.length?(index+1)+' / '+sequence.length:'0 / 0';
+ if(!w){$('progress-level').textContent='お気に入りが未登録です';$('english-label').textContent='NO CARDS';$('english').className='no-cards';$('english').textContent='このレベルにはお気に入りがありません。「すべて」に切り替え、☆を押して登録してください。';$('card-note').textContent='';$('favorite').hidden=true;$('reveal-spelling').hidden=true;$('translation').hidden=true;$('reveal-meaning').disabled=true;$('speak').disabled=true;$('prev').disabled=true;$('next').disabled=true;return;}
+ $('progress-level').textContent='LEVEL '+w.level+(filter==='focus'?' ／ ⭐お気に入りは3回出題':'');
+ $('english-label').textContent=mode==='listen'&&!showSpelling?'LISTEN & SPELL':'ENGLISH';$('english').className='english'+(mode==='listen'&&!showSpelling?' masked':'');$('english').textContent=mode==='listen'&&!showSpelling?'？？？':w.en;
+ $('favorite').hidden=false;const isFav=favorites.has(w.en.toLowerCase());$('favorite').textContent=isFav?'★':'☆';$('favorite').classList.toggle('active',isFav);$('favorite').setAttribute('aria-label',isFav?'お気に入りから外す':'お気に入りにする');$('favorite').title=isFav?'お気に入りから外す':'お気に入りにする';$('favorite').setAttribute('aria-pressed',String(isFav));
+ $('card').classList.toggle('hidden-word',mode==='listen'&&!showSpelling);$('reveal-spelling').hidden=mode!=='listen'||showSpelling;
+ $('translation').textContent=w.ja;$('translation').hidden=!showMeaning;$('reveal-meaning').textContent=showMeaning?'日本語の意味を隠す':'日本語の意味を見る';
+ $('card-note').textContent=mode==='listen'&&!showSpelling?'音声を聞いて綴りを思い浮かべよう':showMeaning?'次の単語に進めます':'カードを押すと日本語の意味が見えます';
+ $('speak').disabled=false;$('prev').disabled=false;$('next').disabled=false;$('reveal-meaning').disabled=false;
+}
+function fresh(){showSpelling=mode==='show';showMeaning=false}
+function rebuild(shuffle=false){stopAudio();sequence=buildSequence(shuffle);index=0;fresh();render();setStatus('🔊 発音を聞くボタンで再生します（インターネット接続が必要です）。')}
+function next(delta){if(!sequence.length)return;stopAudio();index=(index+delta+sequence.length)%sequence.length;fresh();render()}
+function setStatus(s){$('status').textContent=s}
+function stopAudio(){audioToken++;if(audioTimer){clearTimeout(audioTimer);audioTimer=null}if(audio){try{audio.pause();audio.removeAttribute('src');audio.load()}catch(_){ }audio=null}try{if('speechSynthesis' in window)window.speechSynthesis.cancel()}catch(_){}$('fallback').hidden=true}
+function urlsFor(word){const w=encodeURIComponent(word.toLowerCase());return [
+ 'https://ssl.gstatic.com/dictionary/static/sounds/20200429/'+w+'--_us_1.mp3',
+ 'https://api.dictionaryapi.dev/media/pronunciations/en/'+w+'-us.mp3',
+ 'https://ssl.gstatic.com/dictionary/static/sounds/oxford/'+w+'--_us_1.mp3'
+]}
+function speechFallback(word,token){
+ if(token!==audioToken)return;
+ if(!('speechSynthesis' in window)||!('SpeechSynthesisUtterance' in window)){showAudioFallback('端末の音声合成を利用できません。');return}
+ try{
+  const synth=window.speechSynthesis;synth.cancel();let u=new SpeechSynthesisUtterance(word);ttsUtterance=u;u.lang='en-US';u.rate=Number($('rate').value);u.pitch=1;
+  const voices=synth.getVoices();const us=voices.find(v=>v.lang.toLowerCase().replace('_','-')==='en-us');if(us)u.voice=us;
+  u.onstart=()=>{if(token===audioToken)setStatus('🔊 端末の英語音声で再生しています。')};u.onend=()=>{if(token===audioToken)setStatus('✅ 再生しました（端末音声）。')};u.onerror=()=>{if(token===audioToken)showAudioFallback('辞書音声と端末音声の再生ができませんでした。')};
+  synth.speak(u);
+  audioTimer=setTimeout(()=>{if(token===audioToken&&!synth.speaking){showAudioFallback('端末音声を再生できません。辞書リンクもお試しください。')}},3500);
+ }catch(_){showAudioFallback('端末音声を再生できませんでした。')}
+}
+function showAudioFallback(message){setStatus('⚠ '+message);$('fallback').hidden=false}
+// Start direct MP3 playback from the button tap itself. No awaited fetch before play(): important on Android Chrome.
+function tryAudioSource(word,token,which=0){
+ if(token!==audioToken)return;
+ const urls=urlsFor(word);sourceIndex=which;
+ if(which>=urls.length){speechFallback(word,token);return;}
+ if(audio){try{audio.pause();audio.removeAttribute('src');audio.load()}catch(_){}}
+ const el=new Audio();audio=el;el.preload='auto';el.playbackRate=Number($('rate').value);el.preservesPitch=true;
+ let advanced=false;let started=false;
+ function cleanup(){if(audioTimer){clearTimeout(audioTimer);audioTimer=null}el.onerror=null;el.onplaying=null;el.onended=null}
+ function advance(){if(advanced||token!==audioToken)return;advanced=true;cleanup();try{el.pause()}catch(_){};tryAudioSource(word,token,which+1)}
+ el.onerror=advance;
+ el.onplaying=()=>{if(token!==audioToken)return;started=true;if(audioTimer){clearTimeout(audioTimer);audioTimer=null}setStatus('🔊 アメリカ英語の発音を再生中です。')};
+ el.onended=()=>{if(token===audioToken){cleanup();setStatus('✅ 再生しました。何度でも聞けます。')}};
+ el.src=urls[which];
+ audioTimer=setTimeout(()=>{if(!started)advance()},6200);
+ setStatus('🔄 英語の発音音声を読み込んでいます…');
+ try{const p=el.play();if(p&&typeof p.catch==='function')p.catch(advance)}catch(_){advance()}
+}
+function play(){const w=current();if(!w)return;stopAudio();const token=audioToken;const dict='https://dictionary.cambridge.org/us/pronunciation/english/'+encodeURIComponent(w.en.toLowerCase());$('dictionary-link').href=dict;tryAudioSource(w.en,token,0)}
+// Star toggling keeps focus on current word unless the only-favorites filter would remove it.
+function toggleFavorite(){const w=current();if(!w)return;const key=w.en.toLowerCase();const was=favorites.has(key);if(was)favorites.delete(key);else favorites.add(key);saveFavs();if(filter==='only'&&was){const pos=index;sequence=sequence.filter(x=>x.en.toLowerCase()!==key);index=Math.min(pos,Math.max(0,sequence.length-1));fresh();stopAudio()}
+ else if(filter==='focus'){const pos=index;const activeWord=current()?.en;sequence=buildSequence(true);index=Math.max(0,sequence.findIndex(x=>x.en===activeWord));}
+ render()}
+for(const l of ['all',1,2,3,4,5,6]){const b=document.createElement('button');b.textContent=l==='all'?'全て':'L'+l;b.dataset.level=String(l);b.addEventListener('click',()=>{level=String(l);rebuild()});$('levels').appendChild(b)}
+document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.mode;saveOptions();stopAudio();fresh();render()}));
+document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.filter;rebuild()}));
+$('favorite').addEventListener('click',toggleFavorite);
+$('reveal-spelling').addEventListener('click',()=>{showSpelling=true;render()});
+$('reveal-meaning').addEventListener('click',()=>{showMeaning=!showMeaning;render()});
+$('card').addEventListener('click',e=>{if(e.target.closest('button'))return;if(mode==='listen'&&!showSpelling){showSpelling=true}else{showMeaning=!showMeaning}render()});
+$('prev').addEventListener('click',()=>next(-1));$('next').addEventListener('click',()=>next(1));$('speak').addEventListener('click',play);
+$('shuffle').addEventListener('click',()=>rebuild(true));$('restart').addEventListener('click',()=>rebuild(false));
+$('rate').addEventListener('input',()=>{$('rate-label').textContent=Number($('rate').value).toFixed(2)+'×';if(audio)audio.playbackRate=Number($('rate').value);if(ttsUtterance)ttsUtterance.rate=Number($('rate').value)});
+$('retry-audio').addEventListener('click',()=>{const w=current();if(!w)return;stopAudio();const token=audioToken;tryAudioSource(w.en,token,1)});
+function exportFavorites(){const data={app:'english-flashcards-level-1-to-6',version:1,favorites:[...favorites].sort(),exportedAt:new Date().toISOString()};const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const href=URL.createObjectURL(blob);const anchor=document.createElement('a');anchor.href=href;anchor.download='english_flashcards_favorites.json';document.body.appendChild(anchor);anchor.click();anchor.remove();setTimeout(()=>URL.revokeObjectURL(href),1500);$('save-status').textContent='バックアップファイルを保存しました。'}
+$('export').addEventListener('click',exportFavorites);$('backup-link').addEventListener('click',()=>{$('backup').open=true;$('backup').scrollIntoView({behavior:'smooth',block:'nearest'});exportFavorites()});
+$('import').addEventListener('change',async e=>{const file=e.target.files?.[0];if(!file)return;try{let obj=JSON.parse(await file.text());if(obj.app!=='english-flashcards-level-1-to-6'||!Array.isArray(obj.favorites))throw Error('invalid');let ids=obj.favorites.filter(v=>typeof v==='string'&&entries.has(v.toLowerCase())).map(v=>v.toLowerCase());favorites=new Set(ids);saveFavs();rebuild();$('save-status').textContent=ids.length+'語のお気に入りを復元しました。'}catch(_){$('save-status').textContent='対応したお気に入りファイルではありません。'}e.target.value=''});
+rebuild();
+</script>
+</body></html>
