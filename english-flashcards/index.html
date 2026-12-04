@@ -18,6 +18,10 @@ header h1{font-size:clamp(21px,4.6vw,29px);line-height:1.3;margin:0 0 6px}header
 .card{position:relative;min-height:290px;background:var(--soft);border:2px solid #cfdfef;border-radius:23px;padding:24px 16px 18px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;user-select:none}.card.hidden-word{background:#f8faff;border-style:dashed}.star{position:absolute;top:13px;right:13px;min-height:48px;min-width:49px;border-radius:50%;background:#fff;border:1px solid #dbe5ee;font-size:29px;line-height:1;color:#b4bdc8;display:flex;justify-content:center;align-items:center}.star.active{color:var(--gold);background:#fff9e7;border-color:#f0d79a}.label{font-size:12px;letter-spacing:.13em;font-weight:800;color:#5d83a9;margin-top:12px}.english{font-size:clamp(37px,9vw,67px);font-weight:800;line-height:1.25;margin:17px 0 10px;overflow-wrap:anywhere;max-width:100%}.english.masked{color:#9eb4cb;letter-spacing:.08em}.translation{font-size:clamp(20px,5vw,26px);font-weight:750;color:#246199;margin:15px 0 0}.card-note{margin-top:14px;color:#8294a9;font-size:13px}.revealer{border:1px solid #bcd2ea;color:#21579b;background:#eaf3ff;border-radius:12px;padding:12px 17px;font-weight:750;margin-top:9px}.no-cards{font-size:16px;line-height:1.8;padding:20px;color:#62798e}
 .actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.actions button{min-height:54px;border:0;border-radius:13px;font-size:16px;font-weight:750}.audio{grid-column:1/-1;background:var(--primary);color:#fff;font-size:19px!important}.nav-prev{background:#f1f3f6;color:#445b72}.nav-next{background:var(--green);color:#1d6736}.answer{grid-column:1/-1;background:#e7f2ff;color:#225b97}
 .bottom{border-top:1px solid #edf1f5;margin-top:19px;padding-top:16px}.speedrow{display:flex;gap:12px;align-items:center}.speedrow label{font-weight:700;font-size:14px;white-space:nowrap}.speedrow input{flex:1;accent-color:var(--primary);min-width:0}.speedrow output{font-weight:800;color:#1d61b3;min-width:47px;text-align:right}.scale{font-size:12px;color:#8ba0b3;display:flex;justify-content:space-between;margin-left:80px;margin-right:0}
+.speed-presets{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:10px}
+.speed-presets button{min-width:0;padding:10px 2px;border:1px solid #ceddea;border-radius:10px;background:white;color:#254868;font-size:13px;font-weight:700;touch-action:manipulation}
+.speed-presets button.active{background:#1f61bd;border-color:#1f61bd;color:white}
+.speed-hint{font-size:12px;color:#667c92;margin:9px 0 0}
 .utility{display:flex;justify-content:space-between;gap:8px;margin-top:18px;flex-wrap:wrap}.utility button{border:1px solid #d4e1ec;background:#fff;border-radius:11px;padding:10px 12px;color:#3a5875;font-weight:650;font-size:13px}.utility small{font-size:12px;color:#71869b}
 .status{font-size:12px;color:#647b91;min-height:2.5em;line-height:1.6;margin-top:13px}.fallback{padding:12px;border-radius:12px;background:#fff8e8;border:1px solid #f3ddb6;font-size:13px;color:#75613e;margin-top:8px}.fallback a{color:#195cb2;text-decoration:underline;font-weight:700}.fallback button{background:#fff;border:1px solid #e6ca8b;border-radius:9px;padding:9px;margin:6px 3px 0 0;color:#7b5e16}
 summary{font-weight:700;cursor:pointer;color:#3d5c80;font-size:14px;padding:12px 0}.options-help{font-size:12px;color:#687e94;line-height:1.7}.backup{display:flex;gap:8px;flex-wrap:wrap}.backup button,.backup label{font:inherit;font-size:13px;border:1px solid #d3dfed;background:#f8fbff;border-radius:10px;padding:9px 12px;color:#2b5278;cursor:pointer}.backup input{display:none}
@@ -43,8 +47,12 @@ summary{font-weight:700;cursor:pointer;color:#3d5c80;font-size:14px;padding:12px
 </section>
 <div class="actions"><button id="speak" class="audio">🔊 発音を聞く（US English）</button><button id="prev" class="nav-prev">← 前へ</button><button id="next" class="nav-next">次へ →</button><button id="reveal-meaning" class="answer">日本語の意味を見る</button></div>
 <div class="bottom">
- <div class="speedrow"><label for="rate">再生速度</label><input id="rate" type="range" min="0.65" max="1.25" step="0.05" value="1" aria-label="再生速度"><output id="rate-label" for="rate">1.00×</output></div>
+ <div class="speedrow"><label for="rate">再生速度</label><input id="rate" type="range" min="0.6" max="1.5" step="0.05" value="1" aria-label="再生速度"><output id="rate-label" for="rate">1.00×</output></div>
  <div class="scale"><span>ゆっくり</span><span>ふつう</span><span>速め</span></div>
+ <div class="speed-presets" role="group" aria-label="再生速度の選択">
+  <button type="button" data-speed="0.60">0.6倍</button><button type="button" data-speed="0.75">0.75倍</button><button type="button" data-speed="1">1.0倍</button><button type="button" data-speed="1.25">1.25倍</button><button type="button" data-speed="1.5">1.5倍</button>
+ </div>
+ <p class="speed-hint">速度ボタンを押すと、選んだ速さですぐに同じ単語を再生します。スライダーも動かせます。</p>
  <div class="utility"><button id="shuffle">🔀 シャッフル</button><button id="restart">↺ 最初から</button><button id="backup-link">⭐ お気に入りを保存</button></div>
  <div id="status" class="status" role="status" aria-live="polite">音声の再生にはインターネット接続が必要です。</div>
  <div id="fallback" class="fallback" hidden><div>このブラウザで発音を再生できない場合は、こちらをお試しください。</div><button id="retry-audio">▶ 別の音源を試す</button><a id="dictionary-link" href="#" target="_blank" rel="noopener noreferrer">Cambridge辞書（米国発音）で聞く</a></div>
@@ -110,7 +118,7 @@ function speechFallback(word,token){
  try{
   const synth=window.speechSynthesis;synth.cancel();let u=new SpeechSynthesisUtterance(word);ttsUtterance=u;u.lang='en-US';u.rate=Number($('rate').value);u.pitch=1;
   const voices=synth.getVoices();const us=voices.find(v=>v.lang.toLowerCase().replace('_','-')==='en-us');if(us)u.voice=us;
-  u.onstart=()=>{if(token===audioToken)setStatus('🔊 端末の英語音声で再生しています。')};u.onend=()=>{if(token===audioToken)setStatus('✅ 再生しました（端末音声）。')};u.onerror=()=>{if(token===audioToken)showAudioFallback('辞書音声と端末音声の再生ができませんでした。')};
+  u.onstart=()=>{if(token===audioToken)setStatus('🔊 端末の英語音声を '+Number($('rate').value).toFixed(2)+'倍指定で再生しています（速度は端末の音声エンジンに依存）。')};u.onend=()=>{if(token===audioToken)setStatus('✅ 再生しました（端末音声）。')};u.onerror=()=>{if(token===audioToken)showAudioFallback('辞書音声と端末音声の再生ができませんでした。')};
   synth.speak(u);
   audioTimer=setTimeout(()=>{if(token===audioToken&&!synth.speaking){showAudioFallback('端末音声を再生できません。辞書リンクもお試しください。')}},3500);
  }catch(_){showAudioFallback('端末音声を再生できませんでした。')}
@@ -127,7 +135,7 @@ function tryAudioSource(word,token,which=0){
  function cleanup(){if(audioTimer){clearTimeout(audioTimer);audioTimer=null}el.onerror=null;el.onplaying=null;el.onended=null}
  function advance(){if(advanced||token!==audioToken)return;advanced=true;cleanup();try{el.pause()}catch(_){};tryAudioSource(word,token,which+1)}
  el.onerror=advance;
- el.onplaying=()=>{if(token!==audioToken)return;started=true;if(audioTimer){clearTimeout(audioTimer);audioTimer=null}setStatus('🔊 アメリカ英語の発音を再生中です。')};
+ el.onplaying=()=>{if(token!==audioToken)return;started=true;el.playbackRate=Number($('rate').value);if(audioTimer){clearTimeout(audioTimer);audioTimer=null}setStatus('🔊 録音されたアメリカ英語を '+el.playbackRate.toFixed(2)+'倍速で再生中です。')};
  el.onended=()=>{if(token===audioToken){cleanup();setStatus('✅ 再生しました。何度でも聞けます。')}};
  el.src=urls[which];
  audioTimer=setTimeout(()=>{if(!started)advance()},6200);
@@ -148,7 +156,17 @@ $('reveal-meaning').addEventListener('click',()=>{showMeaning=!showMeaning;rende
 $('card').addEventListener('click',e=>{if(e.target.closest('button'))return;if(mode==='listen'&&!showSpelling){showSpelling=true}else{showMeaning=!showMeaning}render()});
 $('prev').addEventListener('click',()=>next(-1));$('next').addEventListener('click',()=>next(1));$('speak').addEventListener('click',play);
 $('shuffle').addEventListener('click',()=>rebuild(true));$('restart').addEventListener('click',()=>rebuild(false));
-$('rate').addEventListener('input',()=>{$('rate-label').textContent=Number($('rate').value).toFixed(2)+'×';if(audio)audio.playbackRate=Number($('rate').value);if(ttsUtterance)ttsUtterance.rate=Number($('rate').value)});
+function updateRate(){
+ const v=Number($('rate').value);
+ $('rate-label').textContent=v.toFixed(2)+'×';
+ document.querySelectorAll('[data-speed]').forEach(b=>{const active=Math.abs(Number(b.dataset.speed)-v)<0.001;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active))});
+ if(audio)audio.playbackRate=v;
+ if(ttsUtterance)ttsUtterance.rate=v;
+}
+$('rate').addEventListener('input',updateRate);
+$('rate').addEventListener('change',()=>{updateRate();play()});
+document.querySelectorAll('[data-speed]').forEach(b=>b.addEventListener('click',()=>{$('rate').value=b.dataset.speed;updateRate();play()}));
+updateRate();
 $('retry-audio').addEventListener('click',()=>{const w=current();if(!w)return;stopAudio();const token=audioToken;tryAudioSource(w.en,token,1)});
 function exportFavorites(){const data={app:'english-flashcards-level-1-to-6',version:1,favorites:[...favorites].sort(),exportedAt:new Date().toISOString()};const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const href=URL.createObjectURL(blob);const anchor=document.createElement('a');anchor.href=href;anchor.download='english_flashcards_favorites.json';document.body.appendChild(anchor);anchor.click();anchor.remove();setTimeout(()=>URL.revokeObjectURL(href),1500);$('save-status').textContent='バックアップファイルを保存しました。'}
 $('export').addEventListener('click',exportFavorites);$('backup-link').addEventListener('click',()=>{$('backup').open=true;$('backup').scrollIntoView({behavior:'smooth',block:'nearest'});exportFavorites()});
